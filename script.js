@@ -22,9 +22,21 @@ async function getQuiz() {
     // dela upp arrayen med fel svar så alla svar blir egna element och får egna knappar
     const allAnswers = [...item.incorrect_answers, item.correct_answer];
 
+    // function för att få svarsalternativen i olika ordning
+
+    allAnswers.sort(function () {
+      return 0.5 - Math.random();
+    });
+
+    // funktion som skapar knappar för alla svarsalternativ
+
     allAnswers.forEach((option) => {
-      const answerBtn = document.createElement("btn");
+      const answerBtn = document.createElement("button");
       answerBtn.textContent = option;
+
+      if (option === item.correct_answer) {
+        answerBtn.classList.add("correct");
+      }
       div.appendChild(answerBtn);
     });
   });

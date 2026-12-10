@@ -1,6 +1,24 @@
-/* .correct {
-  background-color: lightgreen;
-} */
+/* resets */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  font-family: "DM sans", sans-serif;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
 
 .startPage {
   height: 100vh;
@@ -27,7 +45,8 @@
   border-style: none;
 }
 
-.startButton {
+.startButton,
+.dropButton {
   margin: 0;
 }
 

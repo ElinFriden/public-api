@@ -1,5 +1,4 @@
-const quizUrl =
-  "https://opentdb.com/api.php?amount=10&difficulty=easy&encode=url3986";
+const select = document.querySelector(".dropMenu");
 
 const div = document.querySelector(".questions");
 
@@ -9,8 +8,13 @@ let currentIndex = 0;
 
 // början av funktionen som hämtar api-url och skapar och sätter ut elementen för frågor och svar
 async function getQuiz() {
+  const category = select.value;
+  const quizUrl = `https://opentdb.com/api.php?amount=10&category=${category}&difficulty=easy&encode=url3986`;
   const response = await fetch(quizUrl);
   const quiz = await response.json();
+
+  console.log(quizUrl);
+  console.log(quiz.results);
 
   questions = quiz.results;
   currentIndex = 0;
@@ -52,18 +56,28 @@ function showQuestion() {
     // klicka för att gå vidare till nästa fråga
 
     answerBtn.addEventListener("click", () => {
+      // answerBtn.classList.toggle;
       if (option === item.correct_answer) {
         answerBtn.classList.add("correct");
       } else {
         answerBtn.classList.add("wrong");
       }
 
-      nextQuestion();
+      setTimeout(nextQuestion, 3000);
     });
 
     div.appendChild(answerBtn);
   });
 }
+
+// gömma startsidan när start-knappen klickas, visa första frågan
+const startBtn = document.querySelector(".startButton");
+const startPage = document.querySelector(".startPage");
+
+startBtn.addEventListener("click", () => {
+  startPage.classList.add("hidden");
+  getQuiz();
+});
 
 // funktion för att gå vidare till nästa fråga
 
@@ -76,20 +90,12 @@ function nextQuestion() {
   }
 }
 
-// gömma startsidan när start-knappen klickas, visa första frågan
-const startBtn = document.querySelector(".startButton");
-const startPage = document.querySelector(".startPage");
-
-startBtn.addEventListener("click", () => {
-  startPage.classList.add("hidden");
-  getQuiz();
-});
-
 // dropdown-meny som fälls ut och in när man klickar
 
-const dropButton = document.querySelector(".dropButton");
-const dropdownContent = document.querySelector(".dropdownContent");
+// const dropButton = document.querySelector(".dropButton");
+// const dropContent = document.querySelector(".dropContent");
 
-dropButton.addEventListener("click", () => {
-  dropdownContent.classList.toggle("hidden");
-});
+// dropButton.addEventListener("click", () => {
+//   dropContent.classList.toggle("hidden");
+//   dropContent.classList.toggle("open");
+// });

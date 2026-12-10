@@ -1,45 +1,95 @@
-const quizUrl = "https://opentdb.com/api.php?amount=10&difficulty=easy";
+const quizUrl =
+  "https://opentdb.com/api.php?amount=10&difficulty=easy&encode=url3986";
 
-console.log("hej");
+const div = document.querySelector(".questions");
 
-const div = document.querySelector("div");
+let questions = [];
+
+let currentIndex = 0;
 
 // början av funktionen som hämtar api-url och skapar och sätter ut elementen för frågor och svar
-
 async function getQuiz() {
   const response = await fetch(quizUrl);
-
   const quiz = await response.json();
-  console.log(quiz);
 
-  // arryen från url heter results, funktion för att skriva ut frågorna och svaren
-  quiz.results.forEach((item) => {
-    const paragraph = document.createElement("p");
-    paragraph.textContent = item.question;
-    div.appendChild(paragraph);
+  questions = quiz.results;
+  currentIndex = 0;
+  showQuestion();
+}
 
-    // hämta ut rätt och fel svar eftersom de ligger på olika ställen i arrayen. spread-operator (...) för att
-    // dela upp arrayen med fel svar så alla svar blir egna element och får egna knappar
-    const allAnswers = [...item.incorrect_answers, item.correct_answer];
+//funktion för att visa en fråga åt gången
 
-    // function för att få svarsalternativen i olika ordning
+function showQuestion() {
+  div.innerHTML = "";
 
-    allAnswers.sort(function () {
-      return 0.5 - Math.random();
-    });
+  const item = questions[currentIndex];
 
-    // funktion som skapar knappar för alla svarsalternativ
+  const paragraph = document.createElement("p");
+  paragraph.textContent = item.question;
+  paragraph.textContent = decodeURIComponent(item.question);
+  paragraph.classList.add("question");
+  div.appendChild(paragraph);
 
-    allAnswers.forEach((option) => {
-      const answerBtn = document.createElement("button");
-      answerBtn.textContent = option;
+  // hämta ut rätt och fel svar eftersom de ligger på olika ställen i arrayen. spread-operator (...) för att
+  // dela upp arrayen med fel svar så alla svar blir egna element och får egna knappar
 
+  const allAnswers = [...item.incorrect_answers, item.correct_answer];
+
+  // function för att få svarsalternativen i olika ordning
+
+  allAnswers.sort(function () {
+    return 0.5 - Math.random();
+  });
+
+  // funktion som skapar knappar för alla svarsalternativ
+
+  allAnswers.forEach((option) => {
+    const answerBtn = document.createElement("button");
+    answerBtn.textContent = option;
+    answerBtn.textContent = decodeURIComponent(option);
+    answerBtn.classList.add("button");
+
+    // klicka för att gå vidare till nästa fråga
+
+    answerBtn.addEventListener("click", () => {
       if (option === item.correct_answer) {
         answerBtn.classList.add("correct");
+      } else {
+        answerBtn.classList.add("wrong");
       }
-      div.appendChild(answerBtn);
+
+      nextQuestion();
     });
+
+    div.appendChild(answerBtn);
   });
 }
 
-getQuiz();
+// funktion för att gå vidare till nästa fråga
+
+function nextQuestion() {
+  currentIndex++;
+  if (currentIndex < questions.length) {
+    showQuestion();
+  } else {
+    div.innerHTML = "Quizet är slut!";
+  }
+}
+
+// gömma startsidan när start-knappen klickas, visa första frågan
+const startBtn = document.querySelector(".startButton");
+const startPage = document.querySelector(".startPage");
+
+startBtn.addEventListener("click", () => {
+  startPage.classList.add("hidden");
+  getQuiz();
+});
+
+// dropdown-meny som fälls ut och in när man klickar
+
+const dropButton = document.querySelector(".dropButton");
+const dropdownContent = document.querySelector(".dropdownContent");
+
+dropButton.addEventListener("click", () => {
+  dropdownContent.classList.toggle("hidden");
+});

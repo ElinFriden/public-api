@@ -8,9 +8,26 @@
     <script src="script.js" defer></script>
   </head>
   <body>
-    <div class="questions">
-      <p></p>
-      <ul></ul>
-    </div>
+    <main>
+      <section class="startPage">
+        <h1>Quiz!</h1>
+        <div class="nav">
+          <button class="startButton">Starta quiz!</button>
+
+          <!-- dropdown för att välja kategorier-->
+          <div class="dropdownContainer">
+            <button class="dropButton">Kategorier</button>
+            <div class="dropdownContent hidden">
+              <a href="#">General knowledge</a>
+              <a href="#">Music</a>
+              <a href="#">Video games</a>
+              <a href="#">Geography</a>
+              <a href="#">Any category</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="questions"></div>
+    </main>
   </body>
 </html>

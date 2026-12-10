@@ -1,3 +1,50 @@
-.correct {
+/* .correct {
   background-color: lightgreen;
+} */
+
+.startPage {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.nav {
+  display: flex;
+  gap: 20px;
+}
+
+.hidden {
+  display: none;
+}
+
+.button,
+.startButton {
+  width: 150px;
+  margin-left: 20px;
+  padding: 10px;
+  border-style: none;
+}
+
+.startButton {
+  margin: 0;
+}
+
+.button:hover,
+.startButton:hover {
+  cursor: pointer;
+}
+
+.wrong {
+  background-color: red;
+}
+
+.correct {
+  background-color: green;
+}
+
+.question {
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+  font-size: calc(18rem / 16);
 }

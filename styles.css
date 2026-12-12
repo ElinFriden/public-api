@@ -3,6 +3,7 @@
 :root {
   --main-textColor: #02222c;
   --main-backgroundColor: #f9fffb;
+  --button-color: #a6b7b0;
 }
 
 /* resets */
@@ -36,7 +37,7 @@ body {
 
 main {
   background-color: var(--main-backgroundColor);
-  height: 72vh;
+  height: 75vh;
   width: 90vw;
   display: flex;
   justify-content: center;
@@ -72,10 +73,12 @@ img {
 }
 
 .button,
-.startButton {
+.startButton,
+.replayButton {
   width: 150px;
   padding: 10px;
   border-style: none;
+  background-color: var(--button-color);
 }
 
 #dropMenu {
@@ -129,7 +132,6 @@ img {
   min-height: 70px;
   font-size: 18px;
   font-family: "Montserrat";
-  background-color: #a6b7b0;
 }
 
 .endMessage {

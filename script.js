@@ -8,6 +8,7 @@ let currentIndex = 0;
 
 // början av funktionen som hämtar api-url och skapar och sätter ut elementen för frågor och svar
 async function getQuiz() {
+  div.innerHTML = "";
   const category = select.value;
   const quizUrl = `https://opentdb.com/api.php?amount=10&category=${category}&difficulty=easy&encode=url3986`;
   const response = await fetch(quizUrl);
@@ -90,9 +91,22 @@ function nextQuestion() {
   } else {
     div.innerHTML = "";
     const message = document.createElement("p");
+    const replayBtn = document.createElement("button");
+
     message.textContent = "Thanks for playing!";
+    replayBtn.textContent = "Play again";
+
     message.classList.add("endMessage");
+    replayBtn.classList.add("replayButton");
+
     div.appendChild(message);
+    div.appendChild(replayBtn);
+
+    // replay-knapp för att gå tillbaka till startsidan
+    replayBtn.addEventListener("click", () => {
+      startPage.classList.remove("hidden");
+      questionsContainer.classList.add("hidden");
+    });
   }
 }
 

@@ -1,3 +1,10 @@
+/* variables */
+
+:root {
+  --main-textColor: #02222c;
+  --main-backgroundColor: #f9fffb;
+}
+
 /* resets */
 
 *,
@@ -6,6 +13,7 @@
   box-sizing: border-box;
   margin: 0;
   font-family: "DM sans", sans-serif;
+  color: var(--main-textColor);
 }
 
 html,
@@ -13,15 +21,34 @@ body {
   margin: 0;
   padding: 0;
   width: 100%;
+  height: 100vh;
+}
+
+body {
+  background-image: url(resources/christmasBackground.png);
+  background-repeat: repeat-x;
+  background-repeat: repeat-y;
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+main {
+  background-color: var(--main-backgroundColor);
+  height: 72vh;
+  width: 90vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 img {
   display: block;
-  max-width: 100%;
+  max-width: 100;
 }
 
 .startPage {
-  height: 100vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -33,6 +60,13 @@ img {
   gap: 20px;
 }
 
+.h1 {
+  font-family: "Bungee", sans-serif;
+  font-weight: 400;
+  font-size: calc(48rem / 16);
+  margin-bottom: 16px;
+}
+
 .hidden {
   display: none;
 }
@@ -40,14 +74,12 @@ img {
 .button,
 .startButton {
   width: 150px;
-  margin-left: 20px;
   padding: 10px;
   border-style: none;
 }
 
-.startButton,
-.dropButton {
-  margin: 0;
+#dropMenu {
+  border-style: none;
 }
 
 .button:hover,
@@ -63,7 +95,45 @@ img {
   background-color: green;
 }
 
+.questionsContainer {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+.questionsContainer.hidden {
+  display: none;
+}
+
+.questions {
+  display: grid;
+  grid-template-columns: 300px;
+  row-gap: 16px;
+}
+
 .question {
-  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
-  font-size: calc(18rem / 16);
+  /* font-family: "Fraunces", serif; */
+  font-family: "Montserrat";
+  font-weight: 600;
+  font-size: calc(20rem / 16);
+  padding: 0 0px 16px 0px;
+}
+
+.button {
+  justify-self: center;
+  align-self: center;
+  width: 300px;
+  min-height: 70px;
+  font-size: 18px;
+  font-family: "Montserrat";
+  background-color: #a6b7b0;
+}
+
+.endMessage {
+  text-align: center;
+  font-family: "Bungee";
+  font-size: 24px;
 }

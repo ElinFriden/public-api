@@ -6,17 +6,27 @@
     <title>Document</title>
     <link rel="stylesheet" href="styles.css" />
     <script src="script.js" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bungee&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body>
     <main>
       <section class="startPage">
-        <h1>Quiz!</h1>
+        <h1 class="h1">Quiz Time!</h1>
         <div class="nav">
           <button class="startButton">Starta quiz!</button>
 
           <!-- dropdown för att välja kategorier-->
 
-          <select class="dropMenu">
+          <select id="dropMenu">
             <option value="">Choose category</option>
             <option value="9">General knowledge</option>
             <option value="12">Music</option>
@@ -26,7 +36,9 @@
           </select>
         </div>
       </section>
-      <div class="questions"></div>
+      <div class="questionsContainer hidden">
+        <div class="questions"></div>
+      </div>
     </main>
   </body>
 </html>

@@ -1,4 +1,4 @@
-const select = document.querySelector(".dropMenu");
+const select = document.querySelector("#dropMenu");
 
 const div = document.querySelector(".questions");
 
@@ -63,7 +63,7 @@ function showQuestion() {
         answerBtn.classList.add("wrong");
       }
 
-      setTimeout(nextQuestion, 3000);
+      setTimeout(nextQuestion, 200);
     });
 
     div.appendChild(answerBtn);
@@ -73,9 +73,11 @@ function showQuestion() {
 // gömma startsidan när start-knappen klickas, visa första frågan
 const startBtn = document.querySelector(".startButton");
 const startPage = document.querySelector(".startPage");
+const questionsContainer = document.querySelector(".questionsContainer");
 
 startBtn.addEventListener("click", () => {
   startPage.classList.add("hidden");
+  questionsContainer.classList.remove("hidden");
   getQuiz();
 });
 
@@ -86,7 +88,11 @@ function nextQuestion() {
   if (currentIndex < questions.length) {
     showQuestion();
   } else {
-    div.innerHTML = "Quizet är slut!";
+    div.innerHTML = "";
+    const message = document.createElement("p");
+    message.textContent = "Thanks for playing!";
+    message.classList.add("endMessage");
+    div.appendChild(message);
   }
 }
 

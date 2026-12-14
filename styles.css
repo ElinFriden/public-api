@@ -6,8 +6,15 @@
   --main-backgroundColor: #f9fffb;
   --button-color: #92b4a4;
 
-  /* font sizes mobile */
+  /* font sizes paragraphs */
+  --fontsize-p: calc(20rem / 16);
+  --fontsize-p-tablet: calc(24rem / 16);
+  --fontsize-p-desktop: calc(32rem / 16);
+
+  /* font sizes button */
   --fontsize-button: calc(14rem / 16);
+  --fontsize-button-tablet: calc(18rem / 16);
+  --fontsize-button-desktop: calc(24rem / 16);
 }
 
 /* resets */
@@ -63,6 +70,9 @@ img {
   background-color: var(--button-color);
   font-family: "Montserrat", sans-serif;
   font-size: var(--fontsize-button);
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .button:hover,
@@ -136,7 +146,7 @@ img {
 .question {
   font-family: "Montserrat";
   font-weight: 600;
-  font-size: calc(20rem / 16);
+  font-size: var(--fontsize-p);
   padding: 0 0px 16px 0px;
 }
 
@@ -151,6 +161,14 @@ img {
 
 /* styling for end page */
 
+.messageContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
 .endMessage {
   text-align: center;
   font-family: "Bungee";
@@ -159,4 +177,65 @@ img {
 
 .hidden {
   display: none;
+}
+
+@media (min-width: 700px) {
+  .button,
+  .startButton,
+  .replayButton {
+    width: 200px;
+    padding: 20px;
+    font-size: var(--fontsize-button-tablet);
+  }
+
+  #dropMenu {
+    width: 200px;
+    font-size: var(--fontsize-button-tablet);
+  }
+
+  .questions {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 10px;
+  }
+
+  .question {
+    grid-area: 1 / span 2;
+    text-align: center;
+    font-size: var(--fontsize-p-tablet);
+  }
+
+  .button {
+    width: 300px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .button,
+  .startButton,
+  .replayButton {
+    width: 300px;
+    padding: 30px;
+    font-size: var(--fontsize-button-desktop);
+  }
+
+  #dropMenu {
+    width: 300px;
+    font-size: var(--fontsize-button-desktop);
+  }
+
+  .questions {
+    grid-template-columns: auto auto auto auto;
+    column-gap: 10px;
+  }
+
+  .question {
+    grid-area: 1 / span 4;
+    font-size: var(--fontsize-p-desktop);
+  }
+
+  .button {
+    width: 250px;
+    height: 100px;
+  }
 }

@@ -10,15 +10,24 @@ let currentIndex = 0;
 async function getQuiz() {
   div.innerHTML = "";
   const category = select.value;
-  const quizUrl = `https://opentdb.com/api.php?amount=10&category=${category}&difficulty=easy&encode=url3986`;
-  const response = await fetch(quizUrl);
-  const quiz = await response.json();
+  const quizUrl = `https://opentdb.com/api.php?amount=10&category=${category}&difficulty=easy&type=multiple&encode=url3986`;
 
-  console.log(quiz.results);
+  try {
+    const response = await fetch(quizUrl);
 
-  questions = quiz.results;
-  currentIndex = 0;
-  showQuestion();
+    if (!response.ok) {
+      throw new Error("The server said error");
+    }
+
+    const quiz = await response.json();
+
+    questions = quiz.results;
+    currentIndex = 0;
+    showQuestion();
+  } catch (error) {
+    console.error(error);
+    div.innerHTML = "Something went wrong, try again";
+  }
 }
 
 //funktion för att visa en fråga åt gången
@@ -66,7 +75,7 @@ function showQuestion() {
         }
       });
 
-      setTimeout(nextQuestion, 2000);
+      setTimeout(nextQuestion, 20);
     });
 
     div.appendChild(answerBtn);
@@ -92,22 +101,16 @@ function nextQuestion() {
     showQuestion();
   } else {
     div.innerHTML = "";
-    const message = document.createElement("p");
-    const replayBtn = document.createElement("button");
+    const messageContainer = document.querySelector(".messageContainer");
+    const replayBtn = document.querySelector(".replayButton");
 
-    message.textContent = "Thanks for playing!";
-    replayBtn.textContent = "Play again";
-
-    message.classList.add("endMessage");
-    replayBtn.classList.add("replayButton");
-
-    div.appendChild(message);
-    div.appendChild(replayBtn);
+    questionsContainer.classList.add("hidden");
+    messageContainer.classList.remove("hidden");
 
     // replay-knapp för att gå tillbaka till startsidan
     replayBtn.addEventListener("click", () => {
       startPage.classList.remove("hidden");
-      questionsContainer.classList.add("hidden");
+      messageContainer.classList.add("hidden");
     });
   }
 }

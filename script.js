@@ -14,7 +14,6 @@ async function getQuiz() {
   const response = await fetch(quizUrl);
   const quiz = await response.json();
 
-  console.log(quizUrl);
   console.log(quiz.results);
 
   questions = quiz.results;
@@ -46,25 +45,28 @@ function showQuestion() {
     return 0.5 - Math.random();
   });
 
-  // funktion som skapar knappar för alla svarsalternativ
+  // skapa knappar för alla svarsalternativ
 
   allAnswers.forEach((option) => {
     const answerBtn = document.createElement("button");
-    answerBtn.textContent = option;
     answerBtn.textContent = decodeURIComponent(option);
     answerBtn.classList.add("button");
 
     // klicka för att gå vidare till nästa fråga
 
     answerBtn.addEventListener("click", () => {
-      // answerBtn.classList.toggle;
-      if (option === item.correct_answer) {
-        answerBtn.classList.add("correct");
-      } else {
-        answerBtn.classList.add("wrong");
-      }
+      const allButtons = document.querySelectorAll(".button");
 
-      setTimeout(nextQuestion, 200);
+      allButtons.forEach((btn) => {
+        btn.disabled = true;
+        if (btn.textContent === decodeURIComponent(item.correct_answer)) {
+          btn.classList.add("correct");
+        } else {
+          btn.classList.add("wrong");
+        }
+      });
+
+      setTimeout(nextQuestion, 2000);
     });
 
     div.appendChild(answerBtn);
@@ -82,7 +84,7 @@ startBtn.addEventListener("click", () => {
   getQuiz();
 });
 
-// funktion för att gå vidare till nästa fråga
+// funktion för att gå vidare till nästa fråga eller visa slutskärm och starta om
 
 function nextQuestion() {
   currentIndex++;
@@ -109,13 +111,3 @@ function nextQuestion() {
     });
   }
 }
-
-// dropdown-meny som fälls ut och in när man klickar
-
-// const dropButton = document.querySelector(".dropButton");
-// const dropContent = document.querySelector(".dropContent");
-
-// dropButton.addEventListener("click", () => {
-//   dropContent.classList.toggle("hidden");
-//   dropContent.classList.toggle("open");
-// });

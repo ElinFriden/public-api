@@ -6,11 +6,13 @@ let questions = [];
 
 let currentIndex = 0;
 
+let points = 0;
+
 // början av funktionen som hämtar api-url och skapar och sätter ut elementen för frågor och svar
 async function getQuiz() {
   div.innerHTML = "";
   const category = select.value;
-  const quizUrl = `https://opentdb.com/api.php?amount=10&category=${category}&difficulty=easy&type=multiple&encode=url3986`;
+  const quizUrl = `https://opentdb.com/api.php?amount=10&category=${category}&type=multiple&encode=url3986`;
 
   try {
     const response = await fetch(quizUrl);
@@ -23,10 +25,11 @@ async function getQuiz() {
 
     questions = quiz.results;
     currentIndex = 0;
+    points = 0;
     showQuestion();
   } catch (error) {
     console.error(error);
-    div.innerHTML = "Something went wrong, try again";
+    div.innerHTML = "Something went wrong, please try again";
   }
 }
 
@@ -34,6 +37,8 @@ async function getQuiz() {
 
 function showQuestion() {
   div.innerHTML = "";
+  continueBtn.classList.add("hidden");
+  continueBtn.disabled = true;
 
   const item = questions[currentIndex];
 
@@ -59,12 +64,18 @@ function showQuestion() {
   allAnswers.forEach((option) => {
     const answerBtn = document.createElement("button");
     answerBtn.textContent = decodeURIComponent(option);
-    answerBtn.classList.add("button");
+    answerBtn.classList.add("button", "optionButton");
 
-    // klicka för att gå vidare till nästa fråga
+    // räkna poäng om svaret är rätt, disable kanpparna för att inte kunna råka klicka sig vidare
+    // och lägga till klasser för att visa rätt och fel svar
 
     answerBtn.addEventListener("click", () => {
-      const allButtons = document.querySelectorAll(".button");
+      const allButtons = document.querySelectorAll(".optionButton");
+      continueBtn.classList.remove("hidden");
+      continueBtn.disabled = false;
+      if (answerBtn.textContent === decodeURIComponent(item.correct_answer)) {
+        pointCounter();
+      }
 
       allButtons.forEach((btn) => {
         btn.disabled = true;
@@ -74,8 +85,6 @@ function showQuestion() {
           btn.classList.add("wrong");
         }
       });
-
-      setTimeout(nextQuestion, 20);
     });
 
     div.appendChild(answerBtn);
@@ -93,16 +102,35 @@ startBtn.addEventListener("click", () => {
   getQuiz();
 });
 
+// räkna poäng
+
+function pointCounter() {
+  points++;
+}
+
+// knapp för att gå vidare till nästa fråga/ visa slutskärmen
+
+const continueBtn = document.querySelector(".continueBtn");
+
+continueBtn.addEventListener("click", () => {
+  nextQuestion();
+});
+
 // funktion för att gå vidare till nästa fråga eller visa slutskärm och starta om
 
 function nextQuestion() {
   currentIndex++;
   if (currentIndex < questions.length) {
     showQuestion();
+    console.log(points);
   } else {
     div.innerHTML = "";
+    continueBtn.classList.add("hidden");
     const messageContainer = document.querySelector(".messageContainer");
     const replayBtn = document.querySelector(".replayButton");
+    const finalScore = document.querySelector(".score");
+
+    finalScore.textContent = `Your score: ${points}/10`;
 
     questionsContainer.classList.add("hidden");
     messageContainer.classList.remove("hidden");

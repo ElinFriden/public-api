@@ -58,7 +58,7 @@ main {
 
 img {
   display: block;
-  max-width: 100;
+  max-width: 100%;
 }
 
 p {
@@ -199,6 +199,18 @@ p {
   font-family: "Bungee";
 }
 
+.endImg {
+  width: 25%;
+  transform: rotate(-50deg);
+  animation: wiggle 3s infinite;
+}
+
+@keyframes wiggle {
+  50% {
+    transform: rotate(50deg);
+  }
+}
+
 @media (min-width: 700px) {
   .button,
   .startButton,
@@ -238,6 +250,10 @@ p {
   .continueBtn {
     width: 200px;
     height: 50px;
+  }
+
+  .endImg {
+    width: 15%;
   }
 }
 
@@ -280,5 +296,9 @@ p {
 
   .continueBtn {
     height: 70px;
+  }
+
+  .endImg {
+    width: 10%;
   }
 }

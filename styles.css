@@ -12,9 +12,16 @@
   --fontsize-p-desktop: calc(32rem / 16);
 
   /* font sizes button */
-  --fontsize-button: calc(14rem / 16);
-  --fontsize-button-tablet: calc(18rem / 16);
+  --fontsize-button: calc(16rem / 16);
+  --fontsize-button-tablet: calc(20rem / 16);
   --fontsize-button-desktop: calc(24rem / 16);
+
+  /* padding, margin and gaps */
+  --spacing-xs: 10px;
+  --spacing-s: 16px;
+  --spacing-m: 24px;
+  --spacing-l: 32px;
+  --spacing-xl: 48px;
 }
 
 /* resets */
@@ -48,7 +55,7 @@ body {
 
 main {
   background-color: var(--main-backgroundColor);
-  height: 75vh;
+  height: 85vh;
   width: 90vw;
   display: flex;
   flex-direction: column;
@@ -69,7 +76,7 @@ p {
 .startButton,
 .replayButton {
   width: 150px;
-  padding: 10px;
+  padding: var(--spacing-xs);
   border-style: none;
   border-radius: 8px;
   background-color: var(--button-color);
@@ -99,14 +106,14 @@ p {
 
 .nav {
   display: flex;
-  gap: 10px;
+  gap: var(--spacing-xs);
 }
 
 .h1 {
   font-family: "Bungee", sans-serif;
   font-weight: 400;
   font-size: calc(48rem / 16);
-  margin-bottom: 16px;
+  margin-bottom: var(--spacing-s);
 }
 
 #dropMenu {
@@ -138,8 +145,8 @@ p {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding-left: 16px;
-  padding-right: 16px;
+  padding-left: var(--spacing-s);
+  padding-right: var(--spacing-s);
 }
 
 .questionsContainer.hidden {
@@ -149,8 +156,8 @@ p {
 .questions {
   display: grid;
   grid-template-columns: 300px;
-  row-gap: 16px;
-  padding-bottom: 24px;
+  row-gap: var(--spacing-s);
+  padding-bottom: var(--spacing-m);
   position: relative;
 }
 
@@ -158,14 +165,14 @@ p {
   font-family: "Montserrat";
   font-weight: 600;
   font-size: var(--fontsize-p);
-  padding: 0 0px 16px 0px;
+  padding: 0 0px var(--spacing-s) 0px;
 }
 
 .button {
   justify-self: center;
   align-self: center;
   width: 300px;
-  min-height: 50px;
+  min-height: 80px;
 }
 
 .continueBtn {
@@ -174,7 +181,7 @@ p {
   background-color: var(--main-textColor);
   color: var(--main-backgroundColor);
   position: absolute;
-  bottom: 20%;
+  bottom: 12%;
 }
 
 /* styling for end page */
@@ -233,7 +240,7 @@ p {
   .questions {
     display: grid;
     grid-template-columns: auto auto;
-    gap: 10px;
+    gap: var(--spacing-xs);
     max-width: 600px;
   }
 
@@ -245,7 +252,7 @@ p {
 
   .button {
     width: 290px;
-    height: 85px;
+    height: 120px;
   }
 
   .continueBtn {
@@ -263,7 +270,7 @@ p {
   .startButton,
   .replayButton {
     width: 300px;
-    padding: 30px;
+    padding: var(--spacing-l);
     font-size: var(--fontsize-button-desktop);
   }
 
@@ -278,8 +285,8 @@ p {
 
   .questions {
     grid-template-columns: auto auto auto auto;
-    column-gap: 10px;
-    padding-bottom: 48px;
+    column-gap: var(--spacing-xs);
+    padding-bottom: var(--spacing-xl);
     min-width: 1100px;
     max-width: 1100px;
   }
@@ -287,12 +294,12 @@ p {
   .question {
     grid-area: 1 / span 4;
     font-size: var(--fontsize-p-desktop);
-    padding-bottom: 32px;
+    padding-bottom: var(--spacing-l);
   }
 
   .button {
     width: 250px;
-    height: 150px;
+    height: 180px;
   }
 
   .continueBtn {

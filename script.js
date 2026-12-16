@@ -18,7 +18,7 @@ async function getQuiz() {
     const response = await fetch(quizUrl);
 
     if (!response.ok) {
-      throw new Error("The server said error");
+      throw new Error("Error");
     }
 
     const quiz = await response.json();
@@ -122,7 +122,6 @@ function nextQuestion() {
   currentIndex++;
   if (currentIndex < questions.length) {
     showQuestion();
-    console.log(points);
   } else {
     div.innerHTML = "";
     continueBtn.classList.add("hidden");

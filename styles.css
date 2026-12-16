@@ -85,6 +85,7 @@ p {
 .replayButton:hover,
 #dropMenu:hover {
   cursor: pointer;
+  transform: scale(105%);
 }
 
 /* styling for start page */

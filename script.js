@@ -12,7 +12,7 @@ let points = 0;
 async function getQuiz() {
   div.innerHTML = "";
   const category = select.value;
-  const quizUrl = `https://opentdb.com/api.php?amount=5&category=${category}&type=multiple&encode=url3986`;
+  const quizUrl = `https://opentdb.com/api.php?amount=10&category=${category}&type=multiple&encode=url3986`;
 
   try {
     const response = await fetch(quizUrl);
@@ -129,7 +129,7 @@ function nextQuestion() {
     const replayBtn = document.querySelector(".replayButton");
     const finalScore = document.querySelector(".score");
 
-    finalScore.textContent = `Your score: ${points}/5`;
+    finalScore.textContent = `Your score: ${points}/10`;
 
     questionsContainer.classList.add("hidden");
     messageContainer.classList.remove("hidden");
